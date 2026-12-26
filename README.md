@@ -29,10 +29,16 @@ curl -fsSL https://memoryhq.io/install.sh | sh -s -- --both
 ## What it does
 
 - At the start of a session, and after a clear or a compact, it asks Memory HQ for your notes. It loads your notes for this project, and those without a project.
-- After each turn it sends the closing answer to Memory HQ in the background. We keep it only if you switched on "Save automatically in coding tools" under Connected apps. Each session makes one memory. The plugin sends each closing answer even while this is off. We then throw it away.
+- After each turn, in the background, it first asks Memory HQ if it should save, and sends only the ID of the session. After a yes it sends the message of the hook, with the closing answer and the project folder. After anything else it sends nothing. Each session makes one memory.
 - It connects your AI to Memory HQ over MCP, so you can ask it to search your notes, save one or delete one.
 
 All of it uses the same key, so it counts as one computer. What we keep is in our [privacy policy](https://memoryhq.io/privacy).
+
+## Automatic saving
+
+Automatic saving is on for new accounts. Accounts from before keep their setting. To switch it off, turn off "Save automatically in coding tools" under [Connected apps](https://app.memoryhq.io/account/apps). While it is off, the plugin sends only the ID of the session, to ask.
+
+There is a limit for each week, which depends on your plan. You find it on the [price page](https://memoryhq.io/pricing).
 
 ## By hand
 
