@@ -1,0 +1,21 @@
+{
+  "name": "memoryhq-connect",
+  "displayName": "Memory HQ",
+  "version": "0.2.0",
+  "description": "Connects Claude Code or Codex to your Memory HQ account: loads your notes at the start of a session, and saves the closing answer of each turn if you switch that on.",
+  "author": {
+    "name": "Memory HQ"
+  },
+  "homepage": "https://memoryhq.io/docs/connect-claude-code",
+  "repository": "https://github.com/memoryhq/memoryhq-connect",
+  "license": "SEE LICENSE IN LICENSE",
+  "userConfig": {
+    "key": {
+      "type": "string",
+      "title": "Memory HQ key",
+      "description": "Make one on app.memoryhq.io under Computers. Leave it empty if the key stands in ~/.config/memoryhq/key.",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

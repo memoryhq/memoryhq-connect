@@ -1,0 +1,12 @@
+{
+  "name": "memoryhq-connect",
+  "description": "Memory HQ for Claude Code and Codex",
+  "owner": { "name": "Memory HQ" },
+  "plugins": [
+    {
+      "name": "memoryhq-connect",
+      "source": "./plugins/memoryhq-connect",
+      "description": "Connects Claude Code or Codex to your Memory HQ account: loads your notes at the start of a session, and saves the closing answer of each turn if you switch that on."
+    }
+  ]
+}
