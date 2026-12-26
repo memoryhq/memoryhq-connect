@@ -1,8 +1,8 @@
 {
   "name": "memoryhq-connect",
   "displayName": "Memory HQ",
-  "version": "0.2.0",
-  "description": "Connects Claude Code or Codex to your Memory HQ account: loads your notes at the start of a session, and saves the closing answer of each turn if you switch that on.",
+  "version": "0.1.0",
+  "description": "Connects Claude Code or Codex to your Memory HQ account: loads your notes at the start of a session, saves the closing answer of each turn if you switch that on, and lets your AI search, save and delete notes.",
   "author": {
     "name": "Memory HQ"
   },

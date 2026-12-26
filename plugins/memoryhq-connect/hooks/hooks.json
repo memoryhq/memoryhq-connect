@@ -6,7 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/memoryhq.sh\" load 2>/dev/null || exit 0",
+            "command": "${memoryhq-true} = \"\\\"; try { & ([scriptblock]::Create([IO.File]::ReadAllText($env:CLAUDE_PLUGIN_ROOT + '/hooks/memoryhq.ps1'))) load } catch {}; exit 0; '\"; sh \"${CLAUDE_PLUGIN_ROOT}/hooks/memoryhq.sh\" load 2>/dev/null || exit 0; : \\'",
+            "commandWindows": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoLogo -NoProfile -NonInteractive -Command \"try { & ([scriptblock]::Create([IO.File]::ReadAllText([Environment]::GetEnvironmentVariable('CLAUDE_PLUGIN_ROOT') + '/hooks/memoryhq.ps1'))) load } catch {}\" ; exit 0",
             "timeout": 10
           }
         ]
@@ -17,7 +18,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/memoryhq.sh\" save 2>/dev/null || exit 0",
+            "command": "${memoryhq-true} = \"\\\"; try { & ([scriptblock]::Create([IO.File]::ReadAllText($env:CLAUDE_PLUGIN_ROOT + '/hooks/memoryhq.ps1'))) save } catch {}; exit 0; '\"; sh \"${CLAUDE_PLUGIN_ROOT}/hooks/memoryhq.sh\" save 2>/dev/null || exit 0; : \\'",
+            "commandWindows": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoLogo -NoProfile -NonInteractive -Command \"try { & ([scriptblock]::Create([IO.File]::ReadAllText([Environment]::GetEnvironmentVariable('CLAUDE_PLUGIN_ROOT') + '/hooks/memoryhq.ps1'))) save } catch {}\" ; exit 0",
             "async": true,
             "timeout": 15
           }

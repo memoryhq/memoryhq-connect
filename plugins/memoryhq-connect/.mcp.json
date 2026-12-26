@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "memoryhq": {
+      "type": "http",
+      "url": "https://app.memoryhq.io/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.key}"
+      },
+      "headersHelper": "set ' 2>nul & (for /f \"usebackq delims=\" %k in (\"%USERPROFILE%\\.config\\memoryhq\\key\") do @((for /f \"delims=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-\" %x in (\"%k\") do @(echo {}& exit 0)) & (for /f \"delims=_\" %p in (\"%k\") do @if %p==mhq (echo {\"Authorization\":\"Bearer %k\"}& exit 0)))) 2>nul & echo {}& exit 0 & rem '; key=$(cat \"$HOME/.config/memoryhq/key\" 2>/dev/null); case $key in *[!A-Za-z0-9_-]*) key= ;; mhq_*) ;; *) key= ;; esac; if [ -n \"$key\" ]; then printf '{\"Authorization\":\"Bearer %s\"}' \"$key\"; else echo '{}'; fi",
+      "http_headers_helper": "set ' 2>nul & (for /f \"usebackq delims=\" %k in (\"%USERPROFILE%\\.config\\memoryhq\\key\") do @((for /f \"delims=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-\" %x in (\"%k\") do @(echo {}& exit 0)) & (for /f \"delims=_\" %p in (\"%k\") do @if %p==mhq (echo {\"Authorization\":\"Bearer %k\"}& exit 0)))) 2>nul & echo {}& exit 0 & rem '; key=$(cat \"$HOME/.config/memoryhq/key\" 2>/dev/null); case $key in *[!A-Za-z0-9_-]*) key= ;; mhq_*) ;; *) key= ;; esac; if [ -n \"$key\" ]; then printf '{\"Authorization\":\"Bearer %s\"}' \"$key\"; else echo '{}'; fi"
+    }
+  }
+}

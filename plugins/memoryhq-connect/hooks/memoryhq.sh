@@ -3,15 +3,20 @@
 # Whatever goes wrong, it is silent and successful, so no session fails because of it. The start of a session waits for the
 # notes at most 2 seconds. Saving runs in the background, and nobody waits for it.
 
-key=${CLAUDE_PLUGIN_OPTION_KEY:-}
+setting=${CLAUDE_PLUGIN_OPTION_KEY:-}
 unset CLAUDE_PLUGIN_OPTION_KEY
-# Codex has no place for a secret of a plugin, so there the key stands in a file. Claude Code can use the same one.
-[ -n "$key" ] || key=$(cat "$HOME/.config/memoryhq/key" 2>/dev/null)
-case $key in
-  *[!A-Za-z0-9_-]*) exit 0 ;;
-  mhq_*) ;;
-  *) exit 0 ;;
-esac
+# Claude Code on Windows runs this in Git Bash. Its home can be another folder than the one where the installer put the key.
+home=$HOME
+[ "${OSTYPE:-}" != msys ] || home=${USERPROFILE:-$HOME}
+# The file comes first, as in .mcp.json, so that a new key in it counts for the hooks and the connection. Codex has only the
+# file: it keeps no secret of a plugin. Claude Code can keep the key itself.
+for key in "$(cat "$home/.config/memoryhq/key" 2>/dev/null)" "$setting" ''; do
+  case $key in
+    *[!A-Za-z0-9_-]*) ;;
+    mhq_*) break ;;
+  esac
+done
+[ -n "$key" ] || exit 0
 
 # Only Codex sets PLUGIN_ROOT.
 app=claude-code
