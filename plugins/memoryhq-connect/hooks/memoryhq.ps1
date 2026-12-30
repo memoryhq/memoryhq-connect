@@ -25,6 +25,8 @@ try {
       $request = [Net.Http.HttpRequestMessage]::new([Net.Http.HttpMethod]::Post, "https://app.memoryhq.io/api/hooks/$what")
       [void]$request.Headers.TryAddWithoutValidation('Authorization', "Bearer $key")
       [void]$request.Headers.TryAddWithoutValidation('User-Agent', "$app/memoryhq-connect")
+      # With this our server answers a load with JSON for the screen and the model. Without it, only with the notes.
+      [void]$request.Headers.TryAddWithoutValidation('Accept', 'application/json, text/plain')
       $request.Headers.ExpectContinue = $false
       $request.Content = [Net.Http.ByteArrayContent]::new($body)
       $request.Content.Headers.ContentType = [Net.Http.Headers.MediaTypeHeaderValue]::new('application/json')
@@ -43,9 +45,13 @@ try {
 
     if ($what -eq 'load') {
       $notes = Send 'load' $message.ToArray()
-      # As JSON in plain ASCII, which every alphabet of a console leaves as it is. Both apps read the notes out of it.
-      $notes = [regex]::Replace($notes, '[^ !#-\[\]-~]', { param($letter) '\u{0:x4}' -f [int][char]$letter.Value })
-      if ($notes) { [Console]::Out.Write('{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"' + $notes + '"}}') }
+      # As JSON in plain ASCII, which every alphabet of a console leaves as it is. Both apps read it. What begins with a bracket is such
+      # JSON already, for the screen and the model. An older server gives the notes alone.
+      $json = $notes -and $notes[0] -eq '{'
+      $odd = if ($json) { '[^\x00-\x7f]' } else { '[^ !#-\[\]-~]' }
+      $notes = [regex]::Replace($notes, $odd, { param($letter) '\u{0:x4}' -f [int][char]$letter.Value })
+      if ($json) { [Console]::Out.Write($notes) }
+      elseif ($notes) { [Console]::Out.Write('{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"' + $notes + '"}}') }
     } else {
       # The session_id of the message itself, not one in a text or further in. So first the escaped letters go, then the
       # brackets in each text, and then all that stands in inner brackets.
