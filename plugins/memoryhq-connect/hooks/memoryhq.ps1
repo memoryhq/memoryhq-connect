@@ -4,6 +4,8 @@
 # Whatever goes wrong, it is silent and successful. A session waits for the notes at most 2 seconds, and for PowerShell to start.
 
 param($what)
+# The run that writes detailed notes is no session of the person: it loads nothing, and its answer is not saved.
+if ($env:MEMORYHQ_NOTE_RUN) { exit 0 }
 try {
   $ErrorActionPreference = 'Stop'
   $file = "$env:USERPROFILE\.config\memoryhq\key"
@@ -62,6 +64,9 @@ try {
       if ($text -cmatch ',\s*"session_id"\s*:\s*"([A-Za-z0-9_-]{1,200})"\s*[,}]' -and
         'yes'.Equals((Send 'saving' ([Text.Encoding]::ASCII.GetBytes('{"session_id":"' + $Matches[1] + '"}'))))) {
         [void](Send 'save' $message.ToArray())
+        # Detailed notes, if the person wants them. In Claude Code notes.js writes them.
+        $more = "$env:PLUGIN_ROOT/hooks/codex-notes.ps1"
+        if ($app -eq 'codex' -and [IO.File]::Exists($more)) { . ([scriptblock]::Create([IO.File]::ReadAllText($more))) }
       }
     }
   }

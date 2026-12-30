@@ -6,7 +6,7 @@
     {
       "name": "memoryhq-connect",
       "source": "./plugins/memoryhq-connect",
-      "description": "Connects Claude Code or Codex to your Memory HQ account: loads your notes at the start of a session, saves the closing answer of each turn while automatic saving is on, and lets your AI search, save and delete notes."
+      "description": "Connects Claude Code or Codex to your Memory HQ account: loads your notes at the start of a session, saves the closing answer of each turn while automatic saving is on and, if you turn it on, detailed notes and your own messages, and lets your AI search, save and delete notes."
     }
   ]
 }

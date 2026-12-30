@@ -1,14 +1,15 @@
 {
   "name": "memoryhq-connect",
   "displayName": "Memory HQ",
-  "version": "0.1.2",
-  "description": "Connects Claude Code or Codex to your Memory HQ account: loads your notes at the start of a session, saves the closing answer of each turn while automatic saving is on, and lets your AI search, save and delete notes.",
+  "version": "0.2.0",
+  "description": "Connects Claude Code or Codex to your Memory HQ account: loads your notes at the start of a session, saves the closing answer of each turn while automatic saving is on and, if you turn it on, detailed notes and your own messages, and lets your AI search, save and delete notes.",
   "author": {
     "name": "Memory HQ"
   },
   "homepage": "https://memoryhq.io/docs/connect-claude-code",
   "repository": "https://github.com/memoryhq/memoryhq-connect",
   "license": "SEE LICENSE IN LICENSE",
+  "hooks": "./hooks/notes.json",
   "userConfig": {
     "key": {
       "type": "string",

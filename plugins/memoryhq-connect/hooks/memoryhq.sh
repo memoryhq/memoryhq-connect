@@ -4,12 +4,15 @@
 # notes at most 2 seconds. Saving runs in the background, and nobody waits for it. It first asks if Memory HQ wants the answer,
 # with the ID of the session alone. The answer itself goes out only after a yes, and is kept nowhere for later.
 
+# The run that writes detailed notes (notes.js) is no session of the person: it loads nothing, and its answer is not saved.
+[ -z "${MEMORYHQ_NOTE_RUN:-}" ] || exit 0
 setting=${CLAUDE_PLUGIN_OPTION_KEY:-}
 # Variables of these names from outside would hand what is in them on to every program.
 unset CLAUDE_PLUGIN_OPTION_KEY key message session
 # Claude Code on Windows runs this in Git Bash. Its home can be another folder than the one where the installer put the key.
+# Git Bash calls itself msys in older versions, and cygwin in newer ones.
 home=$HOME
-[ "${OSTYPE:-}" != msys ] || home=${USERPROFILE:-$HOME}
+case ${OSTYPE:-} in msys | cygwin) home=${USERPROFILE:-$HOME} ;; esac
 # The file comes first, as in .mcp.json, so that a new key in it counts for the hooks and the connection. Codex has only the
 # file: it keeps no secret of a plugin. Claude Code can keep the key itself.
 for key in "$(cat "$home/.config/memoryhq/key" 2>/dev/null)" "$setting" ''; do
@@ -57,4 +60,6 @@ session=$(
 # With the status behind it, so that only a whole and plain yes counts.
 answer=$(printf '{"session_id":"%s"}' "$session" | post saving -w '%{http_code}') && [ "$answer" = yes200 ] || exit 0
 printf %s "$message" | post save >/dev/null
+# Detailed notes, if the person wants them. In Claude Code notes.js writes them.
+[ "$app" != codex ] || [ ! -f "$PLUGIN_ROOT/hooks/codex-notes.sh" ] || . "$PLUGIN_ROOT/hooks/codex-notes.sh"
 exit 0
