@@ -14,7 +14,8 @@ Skip: routine steps, empty results, installs and listings without a finding, pla
 Never write down passwords, keys, tokens, or names or details of people or customers: write "a customer" instead.
 
 Reply with JSON only:
-{"notes":[{"type":"…","title":"…","text":"…"}]}
+{"notes":[{"type":"…","title":"…","file":"…","text":"…"}]}
 type: bugfix, feature, refactor, change, discovery, decision, security_alert, security_note.
+file: the path of the one file that the note is mostly about, as it stands in the input. Empty when there is none.
 title: at most 100 characters. text: 200 to 1,500 characters, plain sentences, with file names.
 At most 10 notes. Most answers need 0 to 4. Write in the language of the person.

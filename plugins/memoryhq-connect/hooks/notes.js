@@ -551,8 +551,9 @@ Skip: routine steps, empty results, installs and listings without a finding, pla
 Never write down passwords, keys, tokens, or names or details of people or customers: write "a customer" instead.
 
 Reply with JSON only:
-{"notes":[{"type":"…","title":"…","text":"…"}]}
+{"notes":[{"type":"…","title":"…","file":"…","text":"…"}]}
 type: ${NOTE_TYPES.join(", ")}.
+file: the path of the one file that the note is mostly about, as it stands in the input. Empty when there is none.
 title: at most 100 characters. text: 200 to 1,500 characters, plain sentences, with file names.
 At most 10 notes. Most answers need 0 to 4. Write in the language of the person.`;
 var LEFT_OUT = ["ListMcpResourcesTool", "SlashCommand", "Skill", "TodoWrite", "AskUserQuestion"];
@@ -594,7 +595,7 @@ function inputOf({ message, steps, answer, titles }) {
   }
   return text();
 }
-var MOST_SENT = { notes: 10, title: 500, text: 3e3, message: 16 * 1024, answer: 20 * 1024, all: 60 * 1024 };
+var MOST_SENT = { notes: 10, title: 500, file: 1e3, text: 3e3, message: 16 * 1024, answer: 20 * 1024, all: 60 * 1024 };
 var parsed = (text) => {
   try {
     return JSON.parse(text);
@@ -603,6 +604,11 @@ var parsed = (text) => {
   }
 };
 var isRecord = (value) => !!value && typeof value === "object" && !Array.isArray(value);
+function fileIn(sent) {
+  if (typeof sent !== "string" || sent.length > MOST_SENT.file) return "";
+  const file = cleanText(oneLine(sent));
+  return isUnfinished(file) || file.includes("<redacted") ? "" : file;
+}
 function notesIn(stdout) {
   const printed = parsed(stdout);
   const run = Array.isArray(printed) ? printed.find((one) => isRecord(one) && one.type === "result") : printed;
@@ -611,9 +617,9 @@ function notesIn(stdout) {
   if (!isRecord(said) || !Array.isArray(said.notes)) return [];
   return said.notes.slice(0, MOST_SENT.notes * 5).flatMap((one) => {
     if (!isRecord(one) || typeof one.title !== "string" || typeof one.text !== "string") return [];
-    const title = cleanText(oneLine(one.title)), text = cleanText(one.text);
+    const title = cleanText(oneLine(one.title)), text = cleanText(one.text), file = fileIn(one.file);
     if (!text || isUnfinished(title) || isUnfinished(text)) return [];
-    return [{ type: noteType(one.type), title: title.slice(0, MOST_SENT.title), text: text.slice(0, MOST_SENT.text) }];
+    return [{ type: noteType(one.type), title: title.slice(0, MOST_SENT.title), text: text.slice(0, MOST_SENT.text), ...file && { file } }];
   }).slice(0, MOST_SENT.notes);
 }
 var bytes = (text) => new TextEncoder().encode(text).length;

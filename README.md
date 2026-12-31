@@ -28,7 +28,7 @@ curl -fsSL https://memoryhq.io/install.sh | sh -s -- --both
 
 ## What it does
 
-- At the start of a session, and after a clear or a compact, it asks Memory HQ for your notes. It loads your notes for this project, and those without a project.
+- At the start of a session, and after a clear or a compact, it asks Memory HQ for your notes. It loads your notes for this project, and those without a project. It also sends how far the clock of your computer is from UTC, for the times in the list that you see. We do not store that.
 - After each turn, in the background, it first asks Memory HQ if it should save, and sends only the ID of the session. After a yes it sends the message of the hook, with the closing answer and the project folder. After anything else it sends nothing. Each session makes one memory.
 - It connects your AI to Memory HQ over MCP, so you can ask it to search your notes, save one or delete one.
 
@@ -46,7 +46,7 @@ The plugin can save more than the closing answer: short notes about the work, an
 
 After each answer the plugin then asks Memory HQ if it should go on. After a yes it starts your own Claude or Codex once more in the background, with a small model and nothing that can change your files, and lets it write a few short notes about what was done. This uses your Claude or ChatGPT plan, or costs money if you use an API key. The run ends after a minute at the latest, and leaves no session behind.
 
-It sends Memory HQ these notes, the closing answer and the messages that you typed. In Claude Code, longer pasted blocks are left out. In Codex, what you pasted is part of your message. It does not send us the steps in between. It takes out what stands in `<private>` tags, and the passwords and keys that it recognises, before it sends notes and messages. We never get your login.
+It sends Memory HQ these notes, the closing answer and the messages that you typed. In Claude Code, longer pasted blocks are left out. In Codex, what you pasted is part of your message. Each note can name the file that it is mostly about. We store its path inside the project folder, or only its name when it is somewhere else. The plugin does not send us the steps in between. It takes out what stands in `<private>` tags, and the passwords and keys that it recognises, before it sends notes and messages. We never get your login.
 
 For Codex, the plugin reads the file that Codex keeps of the session, and only the turn that just ended. The run gets the commands with their output and the changes, partly cut, but not what was in a file that Codex only read. It leaves out steps with a usual place for secrets, such as `.env`, and takes out passwords and keys with a usual form. It cannot know all of them. Our server looks again before it stores anything. With an AI in Codex that is not from OpenAI there is no such run, and only your messages are saved.
 

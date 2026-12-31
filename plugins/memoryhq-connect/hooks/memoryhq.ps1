@@ -29,6 +29,10 @@ try {
       [void]$request.Headers.TryAddWithoutValidation('User-Agent', "$app/memoryhq-connect")
       # With this our server answers a load with JSON for the screen and the model. Without it, only with the notes.
       [void]$request.Headers.TryAddWithoutValidation('Accept', 'application/json, text/plain')
+      # How far the clock of the computer is from UTC, for the times in the list that the person sees. It loads without it, too.
+      if ($what -eq 'load') {
+        try { [void]$request.Headers.TryAddWithoutValidation('UTC-Offset', [DateTimeOffset]::Now.ToString('zzz', [Globalization.CultureInfo]::InvariantCulture).Replace(':', '')) } catch { }
+      }
       $request.Headers.ExpectContinue = $false
       $request.Content = [Net.Http.ByteArrayContent]::new($body)
       $request.Content.Headers.ContentType = [Net.Http.Headers.MediaTypeHeaderValue]::new('application/json')

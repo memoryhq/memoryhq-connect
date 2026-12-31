@@ -44,7 +44,8 @@ post() {
 }
 
 if [ "$1" = load ]; then
-  answer=$(post load) && [ -n "$answer" ] && printf '%s\n' "$answer"
+  # How far the clock of the computer is from UTC, for the times in the list that the person sees. Without an answer curl leaves it out.
+  answer=$(post load -H "UTC-Offset: $(date +%z 2>/dev/null)") && [ -n "$answer" ] && printf '%s\n' "$answer"
   exit 0
 fi
 

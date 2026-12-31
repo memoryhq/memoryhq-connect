@@ -13,6 +13,7 @@
         "required": [
           "type",
           "title",
+          "file",
           "text"
         ],
         "properties": {
@@ -30,6 +31,9 @@
             ]
           },
           "title": {
+            "type": "string"
+          },
+          "file": {
             "type": "string"
           },
           "text": {
